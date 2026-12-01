@@ -349,19 +349,9 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 
 
 /* Aviso de clique no topo do card direito (PNM 2050) */
-.pn-cta{display:flex;align-items:center;justify-content:center;gap:8px;background:#EDF3F5;border:1px solid #CBD5E1;border-radius:6px;padding:9px 14px;font-size:12px;font-weight:600;color:var(--teal);text-align:center;line-height:1.35}
-.pn-cta svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-
-/* Animação de transição entre telas */
-.nav-trans{position:fixed;inset:0;z-index:9500;background:radial-gradient(circle at center,#14535a 0%,var(--teal) 55%,var(--teald) 100%);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
-.nav-trans.on{opacity:1;visibility:visible;pointer-events:auto}
-.nav-trans-box{max-width:680px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(10px) scale(.97);transition:transform .28s cubic-bezier(.16,1,.3,1)}
-.nav-trans.on .nav-trans-box{transform:none}
-.nav-trans-tag{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;padding:5px 14px;border-radius:20px}
-.nav-trans-box h2{font-size:22px;font-weight:800;line-height:1.3;letter-spacing:.3px}
-.nav-trans-bar{width:190px;height:3px;background:rgba(255,255,255,.22);border-radius:4px;overflow:hidden;margin-top:4px}
-.nav-trans-bar span{display:block;height:100%;width:0;background:#fff;border-radius:4px;animation:navBar .58s ease forwards}
-@keyframes navBar{from{width:0}to{width:100%}}
+/* Faixa de aviso colada abaixo do cabeçalho direito (PNM 2050) */
+.pn-cta{display:flex;align-items:center;justify-content:center;gap:8px;background:#EDF3F5;border-bottom:1px solid var(--bd);padding:8px 16px;font-size:12px;font-weight:600;color:var(--teal);text-align:center;line-height:1.35}
+.pn-cta svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 
 
@@ -420,8 +410,6 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
     Desenvolvido pela SNGM/MME a partir de dados elaborados no Departamento de Planejamento e Política Mineral - DPPM/MME
 </footer>
 
-<!-- TRANSIÇÃO DE TELA (OBJETIVOS E TEMAS) -->
-<div id="nav-trans" class="nav-trans" aria-hidden="true"></div>
 
 
 <script>
@@ -557,51 +545,19 @@ function go(n, from){
 function render(){[r0, r1, r2, r3, r4, r5][S.tab]()}
 
 /* Helpers de Navegação Contextual */
-// function abreOE(id, from){
-//     S.oe = id;
-//     go(2, from);
-// }
+function abreOE(id, from){
+    S.oe = id;
+    go(2, from);
+}
 function abreMapa(from){
     go(3, from);
 }
-// function abreTema(k, from){
-//     S.tema = TEMAS[k];
-//     S.dz = S.dr = S.ini = null;
-//     go(4, from !== undefined ? from : S.tab);
-// }
-let _trT1, _trT2;
-function transiciona(tag, titulo, cb){
-    const el = $('nav-trans');
-    if(!el){ cb(); return; }
-    clearTimeout(_trT1);
-    clearTimeout(_trT2);
-    el.innerHTML = `<div class="nav-trans-box">
-        <span class="nav-trans-tag">${esc(tag)}</span>
-        <h2>${esc(titulo)}</h2>
-        <div class="nav-trans-bar"><span></span></div>
-    </div>`;
-    el.classList.add('on');
-    _trT1 = setTimeout(() => { cb(); }, 420);
-    _trT2 = setTimeout(() => { el.classList.remove('on'); }, 780);
-}
-
-function abreOE(id, from){
-    const o = DATA.oe.find(x => x.id === id);
-    transiciona(`Objetivo Estratégico ${id}`, o ? o.nome : '', () => {
-        S.oe = id;
-        go(2, from);
-    });
-}
-
 function abreTema(k, from){
-    const nome = TEMAS[k];
-    const origem = from !== undefined ? from : S.tab;
-    transiciona('Tema Estratégico', nome, () => {
-        S.tema = nome;
-        S.dz = S.dr = S.ini = null;
-        go(4, origem);
-    });
+    S.tema = TEMAS[k];
+    S.dz = S.dr = S.ini = null;
+    go(4, from !== undefined ? from : S.tab);
 }
+
 function abreListaIni(from){
     S.iniQ = S.iniSt = S.iniNat = '';
     go(5, from !== undefined ? from : S.tab);
@@ -674,10 +630,7 @@ function renderPnContent() {
     }
     
 if(S.pnTab === 'OBJ. ESTRAT.') {
-        let html = `<div class="pn-cta">
-            <svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 1 1 4 0v4m0-2a2 2 0 1 1 4 0v2m0-1a2 2 0 1 1 4 0v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.2-3L5 13.5a1.8 1.8 0 0 1 3-2l1 1.5"/></svg>
-            <span>Clique em um objetivo estratégico abaixo para explorar sua visão de futuro, metas e iniciativas vinculadas.</span>
-        </div><div class="pn-oe-wrap">`;
+        let html = `<div class="pn-oe-wrap">`;
         DATA.oe.forEach(o => {
             html += `<div class="pn-oe-card" onclick="abreOE(${o.id}, 0)" title="Abrir painel do Objetivo Estratégico ${o.id}">
                         <div class="pn-oe-body">
@@ -700,11 +653,7 @@ if(S.pnTab === 'OBJ. ESTRAT.') {
             let ib = order.findIndex(x => b.n.includes(x));
             return (ia===-1?99:ia) - (ib===-1?99:ib);
         });
-        return `<div class="pn-cta">
-                <svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 1 1 4 0v4m0-2a2 2 0 1 1 4 0v2m0-1a2 2 0 1 1 4 0v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.2-3L5 13.5a1.8 1.8 0 0 1 3-2l1 1.5"/></svg>
-                <span>Clique em um tema estratégico abaixo para explorar seus desafios, diretrizes e iniciativas vinculadas.</span>
-                </div>
-                <div class="tg pn-tg">
+        return `<div class="tg pn-tg">
                 ${T.map(t=>`<div class="tc ${VIS(t.n)[0]}" title="Explorar tema: ${esc(t.n)}" onclick="abreTema(${t.k}, 0)">
                 <img class="ti" src="${VIS(t.n)[1]}" alt="Ícone Temático">
                 <b>${esc(t.n)}</b>
@@ -716,6 +665,10 @@ if(S.pnTab === 'OBJ. ESTRAT.') {
 
 function r0(){
     const hdrTitle = S.pnTab === 'TEMA' ? 'Temas Estratégicos do PMA 2027' : (S.pnTab === 'OBJ. ESTRAT.' ? 'Objetivos Estratégicos do PNM 2050' : 'Pilares do PNM 2050');
+    const ctaTxt = S.pnTab === 'OBJ. ESTRAT.'
+        ? 'Clique em um objetivo estratégico abaixo para explorar sua visão de futuro, metas e iniciativas vinculadas.'
+        : (S.pnTab === 'TEMA' ? 'Clique em um tema estratégico abaixo para explorar seus desafios, diretrizes e iniciativas vinculadas.' : '');
+    const ctaHtml = ctaTxt ? `<div class="pn-cta"><svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 1 1 4 0v4m0-2a2 2 0 1 1 4 0v2m0-1a2 2 0 1 1 4 0v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.2-3L5 13.5a1.8 1.8 0 0 1 3-2l1 1.5"/></svg><span>${ctaTxt}</span></div>` : '';
     
     $('v0').innerHTML = `
     <div class="pn-layout">
@@ -742,6 +695,7 @@ function r0(){
         <!-- Direita Dinâmica -->
         <div class="pn-right">
             <div class="pn-right-hdr"><span>${hdrTitle}</span></div>
+            ${ctaHtml}
             <div class="pn-right-body">
                 ${renderPnContent()}
             </div>
@@ -786,7 +740,7 @@ function renderPmaRight(l, dirsComIni, desComIni){
             </div>`;
         footHtml = `
             <div class="pma-exp-foot">
-                <button class="btn btn-lg" onclick="abreListaIni(1)">Ver lista completa de iniciativas (${l.length}) &#8594;</button>
+                <button class="btn btn-lg" onclick="abreListaIni(1)">Ver lista completa de iniciativas &#8594;</button>
             </div>`;
     } else if(S.pmaView === 'DIR'){
         const pct = DATA.dirs.length ? Math.round((dirsComIni / DATA.dirs.length) * 100) : 0;
@@ -835,7 +789,7 @@ function r1(){
 
    <div class="pma-kpis">
      <div class="pma-kpi ${S.pmaView==='INI'?'on':''}" onclick="pmaGo('INI')" title="Clique para ver o que são as Iniciativas e acessar a lista completa">
-       <h4>Iniciativas</h4>
+       <h4>Lista de Iniciativas</h4>
        <b>${l.length}</b>
        <small>previstas no PMA 2027</small>
        <span class="kpi-link">${S.pmaView==='INI'?'Visualizando':'Ver iniciativas &#8594;'}</span>
