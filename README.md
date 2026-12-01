@@ -1,4 +1,3 @@
-# pma-2027-dashboard
 # Painel de Monitoramento — Plano de Metas e Ações (PMA) 2027
 
 Painel interativo desenvolvido pela **Secretaria Nacional de Geologia, Mineração e Transformação Mineral (SNGM/MME)** a partir dos dados elaborados pelo **Departamento de Planejamento e Política Mineral (DPPM/MME)** para acompanhamento da execução do **PMA 2027** e seu alinhamento ao **Plano Nacional de Mineração 2050 (PNM 2050)**.
