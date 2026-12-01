@@ -86,7 +86,7 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .pma-exp-head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border-bottom:1px solid var(--bd);padding-bottom:14px}
 .pma-exp-tag{background:#EDF3F5;color:var(--teal);border:1px solid #CBD5E1;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:4px 12px;border-radius:20px}
 .pma-exp-title{font-size:18px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.3px}
-.pma-exp-body{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.pma-exp-body{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
 .pma-exp-box{background:#F8FAFC;border:1px solid var(--bd);border-left:4px solid var(--teal);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .pma-exp-box p{font-size:13px;line-height:1.68;color:#333;text-align:justify}
 .pma-exp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -94,7 +94,30 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .pma-stat{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:3px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .pma-stat b{font-size:22px;font-weight:900;color:var(--teal);line-height:1.1}
 .pma-stat span{font-size:10.5px;font-weight:700;text-transform:uppercase;color:#64748B;letter-spacing:.3px}
-.pma-exp-foot{display:flex;justify-content:center;padding-top:4px}
+.pma-exp-foot{display:flex;justify-content:center;padding-top:6px}
+.btn-lg{padding:11px 22px;font-size:12px;letter-spacing:.4px;box-shadow:0 3px 8px rgba(15,65,71,.22)}
+
+/* SUBPÁGINA 5: TABELA / PLANILHA DE INICIATIVAS (#v5) */
+.tbl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid #E2E8F0}
+.tbl-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1}
+.tbl-in,.tbl-sel{background:#F8FAFC;border:1px solid var(--bd);border-radius:6px;padding:8px 11px;font-size:12px;color:#1E293B;outline:none;transition:border-color .15s,background .15s}
+.tbl-in{flex:1;min-width:220px;max-width:380px}
+.tbl-in:focus,.tbl-sel:focus{border-color:var(--teal);background:#fff}
+.tbl-count{font-size:11.5px;font-weight:700;color:var(--teal);background:#EDF3F5;border:1px solid #CBD5E1;padding:6px 12px;border-radius:16px;white-space:nowrap}
+.tbl-wrap{overflow:auto;max-height:62vh;border:1px solid var(--bd);border-radius:6px}
+.ini-tbl{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+.ini-tbl thead th{position:sticky;top:0;z-index:2;background:var(--teal);color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;padding:11px 12px;border-bottom:2px solid var(--teald);white-space:nowrap}
+.ini-tbl tbody td{padding:10px 12px;border-bottom:1px solid #E2E8F0;vertical-align:middle;color:#1E293B;line-height:1.38}
+.ini-tbl tbody tr:nth-child(even){background:#F8FAFC}
+.ini-tbl tbody tr{cursor:pointer;transition:background .14s}
+.ini-tbl tbody tr:hover{background:#E8F1F3}
+.ini-tbl .col-id{font-weight:800;color:var(--teal);white-space:nowrap;width:95px}
+.ini-tbl .col-nome{font-weight:600;color:#0F172A;min-width:280px}
+.ini-tbl .col-nat{white-space:nowrap;color:#475569;font-weight:600}
+.ini-tbl .col-uni{color:#334155;font-weight:600;min-width:140px}
+.ini-tbl .col-st{white-space:nowrap;width:160px}
+.st-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:14px;font-size:11px;font-weight:700;color:#fff;line-height:1.2}
+.tbl-hint{font-size:11px;color:#64748B;text-align:right;font-weight:600}
 
 /* Interatividade nos rótulos do Gráfico de Teia */
 .rad-lbl{cursor:pointer;outline:none}
@@ -257,7 +280,7 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .tcol{display:flex;flex-direction:column;gap:9px;position:relative;z-index:1}
 
 /* Capa */
-#cover{position:fixed;inset:0;background:url('capa-pma.jpg') center/cover no-repeat;z-index:9999;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8%;transition:opacity .6s ease,visibility .6s ease}
+#cover{position:fixed;inset:0;background:url('img/capa/capa-pma.jpg') center/cover no-repeat;z-index:9999;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8%;transition:opacity .6s ease,visibility .6s ease}
 #cover.hide{opacity:0;visibility:hidden;pointer-events:none}
 #cover button{background:var(--teal);color:#fff;border:2px solid #fff;padding:16px 48px;font-size:18px;font-weight:800;border-radius:30px;cursor:pointer;text-transform:uppercase;box-shadow:0 8px 16px rgba(0,0,0,.3);transition:transform .3s,background .3s;letter-spacing:1px}
 #cover button:hover{background:var(--teald);transform:translateY(-3px)}
@@ -336,7 +359,7 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 <!-- CABEÇALHO LIMPO -->
 <header class="bar">
     <div class="logo-header">
-        <img src="cabecalho.png" alt="PMA 2027 Logo">
+        <img src="img/capa/cabecalho.png" alt="PMA 2027 Logo">
     </div>
     <div class="bar-center">
         <h1 id="ttl"></h1>
@@ -356,7 +379,7 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
                 <small>Pilares, Objetivos Estratégicos e Temas</small>
             </button>
             <button class="tab" data-root="1" onclick="go(1)">
-                <span>Plano de Metas</span>
+                <span>Plano de Metas e Ações 2027</span>
                 <small>Panorama e Distribuição das Iniciativas do PMA 2027</small>
             </button>
         </nav>
@@ -365,6 +388,7 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
         <section class="view" id="v2"></section>
         <section class="view" id="v3"></section>
         <section class="view" id="v4"></section>
+        <section class="view" id="v5"></section>
     </div>
 </div>
 
@@ -404,7 +428,7 @@ const CFG={
  oeCurto:['Sustentável e Inclusiva','Conhecimento Geológico','Agregação de Valor','Governança e Integridade','Soberania e Suprimento'],
  intro:'O Plano de Metas e Ações é o instrumento tático que operacionaliza as diretrizes do Plano Nacional de Mineração 2050, estruturando entregas concretas e monitorando o avanço das instituições nos eixos estratégicos do setor mineral brasileiro.'};
 
-const TIT=['PNM 2050', 'PLANO DE METAS', 'OBJETIVOS ESTRATÉGICOS', 'MAPA DE TEMAS'];
+const TIT=['PNM 2050', 'PLANO DE METAS E AÇÕES 2027', 'OBJETIVOS ESTRATÉGICOS', 'MAPA DE TEMAS', '', 'LISTA DE INICIATIVAS'];
 const PN_DESC={
   'PILARES': 'Os <b>Pilares</b> representam os grandes eixos estruturantes que sustentam a visão de longo prazo do Plano Nacional de Mineração 2050, orientando a atuação integrada do setor mineral brasileiro.',
   'OBJ. ESTRAT.': 'Os <b>Objetivos Estratégicos</b> definem os resultados de longo prazo buscados pela política pública mineral. Selecione qualquer objetivo ao lado para explorar sua visão de futuro, metas e iniciativas vinculadas.',
@@ -438,18 +462,17 @@ const PMA_INFO={
   }
 };
 
-/* ÍCONES VETORIAIS CLEAN DOS TEMAS (MONOCROMÁTICOS NO PADRÃO DO PAINEL) */
-/* MAPA DOS ARQUIVOS PNG */
+/* MAPA DOS ARQUIVOS PNG (PASTA img/icones/) */
 const IC={
-  planta: 'socioambiental.png',
-  eng: 'pesquisa-mineral.png',
-  graf: 'tecnologia.png',
-  mont: 'conhecimento.png',
-  diam: 'valor-social.png',
-  pred: 'governanca.png',
-  pica: 'criticos.png',
-  chat: 'comunicacao.png',
-  luz: 'ambienteRegulatorio.png'
+  planta: 'img/icones/socioambiental.png',
+  eng: 'img/icones/pesquisa-mineral.png',
+  graf: 'img/icones/tecnologia.png',
+  mont: 'img/icones/conhecimento.png',
+  diam: 'img/icones/valor-social.png',
+  pred: 'img/icones/governanca.png',
+  pica: 'img/icones/criticos.png',
+  chat: 'img/icones/comunicacao.png',
+  luz: 'img/icones/ambienteRegulatorio.png'
 };
 
 const VISU=[
@@ -466,8 +489,8 @@ const VISU=[
 
 const VIS=n=>{const v=VISU.find(x=>x[0].test(n))||[0,'tcm','eng'];return[v[1],IC[v[2]]]};
 
-/* Estado Global com controle de origem (root / prev) e painel ativo do PMA (pmaView) */
-const S={tab:0, root:0, prev:0, pnTab:'PILARES', pmaView:'RADAR', oe:1, tema:null, dz:null, dr:null, ini:null};
+/* Estado Global com controle de origem (root / prev), painel ativo do PMA e filtros da planilha */
+const S={tab:0, root:0, prev:0, pnTab:'PILARES', pmaView:'INI', oe:1, tema:null, dz:null, dr:null, ini:null, iniQ:'', iniSt:'', iniNat:''};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uniq=a=>[...new Set(a)];
@@ -499,15 +522,16 @@ function go(n, from){
     if(n === 0 || n === 1) S.root = n;
     S.tab = n;
     const nav = $('main-tabs');
-    if(nav) nav.classList.toggle('hide', n === 2 || n === 3);
+    if(nav) nav.classList.toggle('hide', n === 2 || n === 3 || n === 5);
     document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on',i===n));
     document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',Number(t.dataset.root)===S.root));
-    $('ttl').textContent='PLANO DE METAS E AÇÕES (PMA) 2027 - '+(n<4?TIT[n]:S.tema.toUpperCase());
+    const subTtl = n === 4 ? S.tema.toUpperCase() : TIT[n];
+    $('ttl').textContent = n === 1 ? 'PLANO DE METAS E AÇÕES (PMA) 2027' : 'PLANO DE METAS E AÇÕES (PMA) 2027 - ' + subTtl;
     render();
     window.scrollTo({top:0, behavior:'smooth'});
 }
 
-function render(){[r0, r1, r2, r3, r4][S.tab]()}
+function render(){[r0, r1, r2, r3, r4, r5][S.tab]()}
 
 /* Helpers de Navegação Contextual */
 function abreOE(id, from){
@@ -521,6 +545,10 @@ function abreTema(k, from){
     S.tema = TEMAS[k];
     S.dz = S.dr = S.ini = null;
     go(4, from !== undefined ? from : S.tab);
+}
+function abreListaIni(from){
+    S.iniQ = S.iniSt = S.iniNat = '';
+    go(5, from !== undefined ? from : S.tab);
 }
 function voltaDeTema(){
     if(S.prev === 0){ S.pnTab = 'TEMA'; go(0); }
@@ -658,7 +686,7 @@ function r0(){
     </div>`;
 }
 
-/* --- ABA 1: PLANO DE METAS (LAYOUT 3 COLUNAS COM PAINEL DIREITO DINÂMICO) --- */
+/* --- ABA 1: PLANO DE METAS E AÇÕES 2027 (LAYOUT 3 COLUNAS COM PAINEL DIREITO DINÂMICO) --- */
 function pmaGo(view){
     S.pmaView = view;
     r1();
@@ -680,6 +708,7 @@ function renderPmaRight(l, dirsComIni, desComIni){
 
     const info = PMA_INFO[S.pmaView];
     let statsHtml = '';
+    let footHtml = '';
 
     if(S.pmaView === 'INI'){
         const conc = l.filter(i => stTipo(i) === 'conc').length;
@@ -691,6 +720,10 @@ function renderPmaRight(l, dirsComIni, desComIni){
                 <div class="pma-stat"><b style="color:#00873E">${conc}</b><span>Concluídas</span></div>
                 <div class="pma-stat"><b style="color:#F39C12">${exec}</b><span>Em execução</span></div>
                 <div class="pma-stat"><b style="color:#64748B">${out}</b><span>Outras</span></div>
+            </div>`;
+        footHtml = `
+            <div class="pma-exp-foot">
+                <button class="btn btn-lg" onclick="abreListaIni(1)">Ver lista completa de iniciativas (${l.length}) &#8594;</button>
             </div>`;
     } else if(S.pmaView === 'DIR'){
         const pct = DATA.dirs.length ? Math.round((dirsComIni / DATA.dirs.length) * 100) : 0;
@@ -722,7 +755,7 @@ function renderPmaRight(l, dirsComIni, desComIni){
                 </div>
                 ${statsHtml}
             </div>
-
+            ${footHtml}
         </div>`;
 }
 
@@ -737,18 +770,18 @@ function r1(){
      <p class="txt">${CFG.intro}</p>
    </div>
 
-<div class="pma-kpis">
+   <div class="pma-kpis">
+     <div class="pma-kpi ${S.pmaView==='INI'?'on':''}" onclick="pmaGo('INI')" title="Clique para ver o que são as Iniciativas e acessar a lista completa">
+       <h4>Iniciativas</h4>
+       <b>${l.length}</b>
+       <small>previstas no PMA 2027</small>
+       <span class="kpi-link">${S.pmaView==='INI'?'Visualizando':'Ver iniciativas &#8594;'}</span>
+     </div>
      <div class="pma-kpi ${S.pmaView==='RADAR'?'on':''}" onclick="pmaGo('RADAR')" title="Clique para visualizar o Gráfico de Teia">
        <h4>Gráfico de Teia</h4>
        <b>${DATA.oe.length}</b>
        <small>objetivos estratégicos</small>
        <span class="kpi-link">${S.pmaView==='RADAR'?'Visualizando':'Ver gráfico &#8594;'}</span>
-     </div>
-     <div class="pma-kpi ${S.pmaView==='INI'?'on':''}" onclick="pmaGo('INI')" title="Clique para ver o que são as Iniciativas">
-       <h4>Iniciativas</h4>
-       <b>${l.length}</b>
-       <small>previstas no PMA 2027</small>
-       <span class="kpi-link">${S.pmaView==='INI'?'Visualizando':'O que são &#8594;'}</span>
      </div>
      <div class="pma-kpi ${S.pmaView==='DIR'?'on':''}" onclick="pmaGo('DIR')" title="Clique para ver o que são as Diretrizes">
        <h4>Diretrizes com Iniciativa</h4>
@@ -834,7 +867,7 @@ function r2(){
  const conc = v.filter(i => stTipo(i) === 'conc').length;
  const exec = v.filter(i => stTipo(i) === 'exec').length;
  const out  = v.length - conc - exec;
- const origemNome = S.prev === 1 ? 'Plano de Metas' : 'PNM 2050';
+ const origemNome = S.prev === 1 ? 'Plano de Metas e Ações 2027' : 'PNM 2050';
  const voltaAcao = S.prev === 1 ? 'go(1)' : "S.pnTab='OBJ. ESTRAT.'; go(0)";
 
  $('v2').innerHTML=`
@@ -875,7 +908,7 @@ function r3(){
     return (ia===-1?99:ia) - (ib===-1?99:ib);
  });
 
- const origemNome = S.root === 1 ? 'Plano de Metas' : 'PNM 2050';
+ const origemNome = S.root === 1 ? 'Plano de Metas e Ações 2027' : 'PNM 2050';
  const voltaAcao = S.root === 1 ? 'go(1)' : "S.pnTab='TEMA'; go(0)";
 
  $('v3').innerHTML=`
@@ -887,7 +920,7 @@ function r3(){
  </div>
  <div class="g4"><div class="kpi"><h4>Desafios com iniciativa</h4><b>${desDe(l).length}</b> <small>de ${NDES}</small></div><div class="kpi"><h4>Temas com iniciativas</h4><b>${T.filter(t=>t.ni).length}</b> <small>de ${T.length}</small></div><div class="kpi"><h4>Iniciativas</h4><b>${l.length}</b></div><div class="kpi"><h4>Diretrizes com iniciativa</h4><b>${dirsDe(l).length}</b> <small>de ${DATA.dirs.length}</small></div></div>
  <div class="card" style="padding: 0 0 16px; overflow: hidden; border: 1px solid var(--bd);"><div class="ct" style="background: var(--teal); color: #fff; padding: 9px 12px; margin: 0;">Temas estratégicos do PMA 2027</div>
- <div class="tg">${T.map(t=>`<div class="tc ${VIS(t.n)[0]}" title="${esc(t.n)}" onclick="abreTema(${t.k}, 3)">${VIS(t.n)[1]}<b>${esc(t.n)}</b><div class="tc-sep"></div><div class="tc-stats"><span><strong>${t.nd}</strong> diretriz${t.nd===1?'':'es'}</span><span><strong>${t.ni}</strong> iniciativa${t.ni===1?'':'s'}</span></div></div>`).join('')}</div></div>`}
+ <div class="tg">${T.map(t=>`<div class="tc ${VIS(t.n)[0]}" title="${esc(t.n)}" onclick="abreTema(${t.k}, 3)"><img class="ti" src="${VIS(t.n)[1]}" alt="Ícone Temático"><b>${esc(t.n)}</b><div class="tc-sep"></div><div class="tc-stats"><span><strong>${t.nd}</strong> diretriz${t.nd===1?'':'es'}</span><span><strong>${t.ni}</strong> iniciativa${t.ni===1?'':'s'}</span></div></div>`).join('')}</div></div>`}
 
 /* --- SUBPÁGINA 4: ÁRVORE DE INICIATIVAS POR TEMA --- */
 function abre(id){const i=DATA.ini.find(x=>x.id===id);if(!i.dirs.length)return;const d=DIR[i.dirs[0]];S.tema=d.tema;S.dz=d.desafio;S.dr=d.i;S.ini=id;go(4, S.tab)}
@@ -904,7 +937,7 @@ function r4(){
 
  const voltaTxt = S.prev === 3 ? 'Voltar ao Mapa de Temas' : 'Voltar para PNM 2050';
  const trailMid = S.prev === 3 ? 'Mapa de Temas' : 'Temas';
- const trailRoot = S.root === 1 ? 'Plano de Metas' : 'PNM 2050';
+ const trailRoot = S.root === 1 ? 'Plano de Metas e Ações 2027' : 'PNM 2050';
 
  $('v4').innerHTML=`
  <div class="subbar">
@@ -923,6 +956,79 @@ function r4(){
  <div class="bx l"><b>Resultado esperado:</b> ${esc(i.resultado)}</div>
  <div class="row"><div class="bx l"><b>Indicadores</b><br>Base: <i>não informada</i><br>Meta 6/2027: ${m(i.mj)}<br>Meta 12/2027: ${m(i.md)}</div><div class="bx" style="background:${cor(i)};display:flex;align-items:center;justify-content:center">Status:<br>${esc(i.sit)}</div></div></div>`:'<div class="ct">Detalhes da iniciativa</div><div class="empty">Navegue pela árvore (desafio → diretriz → iniciativa) e clique em uma iniciativa para ver os detalhes.</div>'}</div></div>`;
  requestAnimationFrame(liga)}
+
+/* --- SUBPÁGINA 5: LISTA COMPLETA DE INICIATIVAS (PLANILHA) --- */
+function filtraListaIni(){
+ const l=F().slice().sort((a,b)=>String(a.id).localeCompare(String(b.id), undefined, {numeric:true}));
+ const q=S.iniQ.trim().toLowerCase();
+ const rows=l.filter(i=>{
+   if(S.iniSt && String(i.sit||'Não informada') !== S.iniSt) return false;
+   if(S.iniNat && String(i.nat||'Não informada') !== S.iniNat) return false;
+   if(q){
+     const hay=[i.id, i.nome, i.curto, i.nat, i.unidade, i.sit].join(' ').toLowerCase();
+     if(!hay.includes(q)) return false;
+   }
+   return true;
+ });
+ const tbody=$('ini-tbody'), cnt=$('ini-cnt');
+ if(cnt) cnt.textContent = `${rows.length} de ${l.length} iniciativa${l.length===1?'':'s'}`;
+ if(tbody){
+   tbody.innerHTML = rows.length ? rows.map(i=>`
+     <tr onclick="abreModal('${esc(i.id)}')" title="Clique para ver detalhes completos">
+       <td class="col-id">${esc(i.id)}</td>
+       <td class="col-nome">${esc(i.nome)}</td>
+       <td class="col-nat">${esc(i.nat||'Não informada')}</td>
+       <td class="col-uni">${esc(i.unidade||'Não informada')}</td>
+       <td class="col-st"><span class="st-pill" style="background:${cor(i)}">${esc(i.sit||'Não informada')}</span></td>
+     </tr>`).join('') : `<tr><td colspan="5" style="text-align:center;padding:24px;color:#64748B">Nenhuma iniciativa encontrada com os filtros selecionados.</td></tr>`;
+ }
+}
+
+function r5(){
+ const l=F();
+ const sts=uniq(l.map(i=>String(i.sit||'Não informada'))).sort();
+ const nats=uniq(l.map(i=>String(i.nat||'Não informada'))).sort();
+
+ $('v5').innerHTML=`
+ <div class="subbar">
+   <div class="subbar-left">
+     <button class="btn" onclick="go(1)">&#8592; Voltar para Plano de Metas e Ações 2027</button>
+     <div class="crumb"><span>Plano de Metas e Ações 2027</span><span class="sep">&#8250;</span><b>Lista de Iniciativas</b></div>
+   </div>
+ </div>
+ <div class="card g">
+   <div class="tbl-bar">
+     <div class="tbl-filters">
+       <input class="tbl-in" type="search" placeholder="Buscar por código, iniciativa ou unidade..." value="${esc(S.iniQ)}" oninput="S.iniQ=this.value;filtraListaIni()">
+       <select class="tbl-sel" onchange="S.iniNat=this.value;filtraListaIni()">
+         <option value="">Todas as naturezas</option>
+         ${nats.map(n=>`<option value="${esc(n)}" ${S.iniNat===n?'selected':''}>${esc(n)}</option>`).join('')}
+       </select>
+       <select class="tbl-sel" onchange="S.iniSt=this.value;filtraListaIni()">
+         <option value="">Todos os status</option>
+         ${sts.map(s=>`<option value="${esc(s)}" ${S.iniSt===s?'selected':''}>${esc(s)}</option>`).join('')}
+       </select>
+     </div>
+     <span class="tbl-count" id="ini-cnt"></span>
+   </div>
+   <div class="tbl-wrap">
+     <table class="ini-tbl">
+       <thead>
+         <tr>
+           <th>Código</th>
+           <th>Iniciativa</th>
+           <th>Natureza</th>
+           <th>Unidade responsável</th>
+           <th>Status</th>
+         </tr>
+       </thead>
+       <tbody id="ini-tbody"></tbody>
+     </table>
+   </div>
+   <div class="tbl-hint">Clique em qualquer linha da tabela para abrir o detalhamento completo da iniciativa.</div>
+ </div>`;
+ filtraListaIni();
+}
 
 function liga(){const c=$('tree'),w=$('wires');if(!c||S.tab!==4)return;const R=c.getBoundingClientRect(),P=(a,b)=>{const A=$(a),B=$(b);if(!A||!B)return'';const x=A.getBoundingClientRect(),y=B.getBoundingClientRect(),x1=x.right-R.left,y1=x.top+x.height/2-R.top,x2=y.left-R.left,y2=y.top+y.height/2-R.top,k=(x1+x2)/2;return `<path d="M${x1} ${y1}C${k} ${y1} ${k} ${y2} ${x2} ${y2}"/>`};
  let h='';if(S.dz){const k=DESAFIOS().indexOf(S.dz);DATA.dirs.filter(d=>d.tema===S.tema&&d.desafio===S.dz).forEach(d=>h+=P('n-d'+k,'n-r'+d.i))}
