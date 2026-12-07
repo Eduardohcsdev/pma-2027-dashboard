@@ -214,9 +214,13 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 }
 .ti{width:34px;height:34px;flex:none;display:block;object-fit:contain;transition:transform .22s ease}
 .tc:hover .ti{transform:scale(1.08)}
-.tc b{
+/* .tc b{
   color:var(--teal);font-size:12px;font-weight:800;line-height:1.22;
   max-width:176px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+} */
+ .tc b{
+  color:var(--teal);font-size:11.5px;font-weight:800;line-height:1.18;
+  max-width:184px;
 }
 .tc-sep{width:54%;height:1px;background:rgba(15,65,71,.2);margin:2px 0;flex:none;transition:background .22s ease,width .22s ease}
 .tc:hover .tc-sep{background:rgba(15,65,71,.38);width:62%}
@@ -226,12 +230,19 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .tc.nd{background:#F4F4F4;border:2px dashed #BBB;color:#999;cursor:default;margin-top:0 !important;transform:none !important}
 
 /* Escala compacta e simétrica 3x3 para as bolhas dentro da aba PNM 2050 (#v0) */
-.pn-tg{grid-template-columns:repeat(3,184px);gap:16px 24px;padding:8px 4px}
+/* .pn-tg{grid-template-columns:repeat(3,184px);gap:16px 24px;padding:8px 4px}
 .pn-tg .tc{width:184px;height:184px;padding:13px 15px;gap:5px}
 .pn-tg .ti{width:26px;height:26px}
 .pn-tg .tc b{font-size:10.5px;line-height:1.18;max-width:148px}
 .pn-tg .tc-sep{width:52%;margin:1px 0}
-.pn-tg .tc-stats span{font-size:10px;line-height:1.3}
+.pn-tg .tc-stats span{font-size:10px;line-height:1.3} */
+/* Escala compacta e simétrica 3x3 para as bolhas dentro da aba PNM 2050 (#v0) */
+.pn-tg{grid-template-columns:repeat(3,188px);gap:16px 24px;padding:8px 4px}
+.pn-tg .tc{width:188px;height:188px;padding:12px 14px;gap:4px}
+.pn-tg .ti{width:25px;height:25px}
+.pn-tg .tc b{font-size:10px;line-height:1.15;max-width:156px}
+.pn-tg .tc-sep{width:52%;margin:1px 0}
+.pn-tg .tc-stats span{font-size:9.8px;line-height:1.25}
 
 .btn{background:var(--teal);color:#fff;border:0;padding:8px 14px;font-size:11px;font-weight:700;border-radius:6px;cursor:pointer;text-transform:uppercase;transition:.2s;white-space:nowrap}
 .btn:hover{background:var(--teald)}
