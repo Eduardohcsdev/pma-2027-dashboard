@@ -155,8 +155,31 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .vis-item[open] .vis-arrow{transform:rotate(180deg)}
 .vis-desc{padding:8px 10px 10px;border-top:1px dashed var(--bd);font-size:12px;line-height:1.45;color:#333;text-align:justify}
 .empty{flex:1;border:2px dashed var(--bd);background:#F8FAFC;border-radius:var(--r);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:12px;color:#777;line-height:1.5}
-.mt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.mt span{background:var(--bg);border:1px solid var(--bd);color:#64748B;text-align:center;border-radius:4px;padding:6px;font-size:11.5px;font-weight:700}
+
+/* METAS PNM 2050 (SELETOR + GRÁFICO SVG + FONTE) */
+.mt{display:flex;gap:6px;flex-wrap:wrap}
+.mt button{flex:1;min-width:95px;background:var(--bg);border:1px solid var(--bd);color:#475569;text-align:center;border-radius:5px;padding:7px 8px;font-size:11px;font-weight:700;cursor:pointer;transition:.15s;line-height:1.25}
+.mt button:hover:not(.on){background:#EDF3F5;color:var(--teal);border-color:var(--teal)}
+.mt button.on{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 2px 5px rgba(15,65,71,.2)}
+.meta-wrap{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:#FAFBFD;border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;animation:fade .22s ease}
+.meta-hdr{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.meta-title{font-size:13px;font-weight:800;color:#00873E;line-height:1.3;border-bottom:1.5px solid rgba(0,135,62,.35);padding-bottom:3px;max-width:96%}
+.meta-sub{font-size:11px;color:#64748B;line-height:1.35;max-width:95%}
+.meta-badge{display:inline-flex;align-items:center;gap:6px;background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:12px;margin-top:2px}
+.meta-svg{width:100%;max-height:240px;height:auto;display:block;margin:0 auto}
+.meta-leg{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-size:11px;font-weight:600;color:#334155}
+.meta-leg span{display:inline-flex;align-items:center;gap:6px}
+.meta-src{text-align:center;font-size:10.5px;color:#64748B;border-top:1px dashed #CBD5E1;padding-top:7px;line-height:1.35}
+.meta-src a{color:var(--teal);font-weight:700;text-decoration:underline}
+.meta-src a:hover{color:#00873E}
+
+/* Botão e Modal dos Indicadores Macroeconômicos Transversais */
+.btn-macro{background:#EDF3F5;color:var(--teal);border:1px solid var(--teal);padding:7px 13px;font-size:11px;font-weight:800;border-radius:6px;cursor:pointer;text-transform:uppercase;transition:.18s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-macro:hover{background:var(--teal);color:#fff}
+.modal-box.wide{max-width:980px}
+.macro-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.macro-note{font-size:12px;color:#475569;line-height:1.5;background:#F8FAFC;border:1px solid var(--bd);border-left:3px solid var(--teal);border-radius:6px;padding:10px 12px;margin-bottom:14px;text-align:justify}
+
 .il{list-style:none;display:flex;flex-direction:column}
 .il li{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--bd);padding:8px 6px;border-radius:4px;font-size:11.5px;cursor:pointer;line-height:1.3;transition:background .15s}
 .il li:hover{background:#EDF3F5}
@@ -303,7 +326,6 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .pn-desc-box{background:#F8FAFC;border:1px solid var(--bd);border-left:3px solid var(--teal);border-radius:6px;padding:14px;margin-top:6px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .pn-desc-box p{font-size:12.3px;line-height:1.58;color:#333;text-align:justify}
 
-/* Layout Pilares (Grade 2x2 Simétrica para os 4 Pilares) */
 /* Layout Pilares (4 Colunas Verticais Simétricas como no Modelo) */
 .pn-pilares-wrap{
   display:grid;
@@ -363,13 +385,13 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .pn-cta svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 @media(max-width:1100px){
-    .layout,.g2,.g3-custom,.pn-layout,.pma-layout{grid-template-columns:1fr}
+    .layout,.g2,.g3-custom,.pn-layout,.pma-layout,.macro-grid{grid-template-columns:1fr}
     .pma-layout,.pn-layout{min-height:auto}
     .pma-kpis{display:grid;grid-template-columns:repeat(2,1fr)}
     .g5,.g4{grid-template-columns:repeat(2,1fr)}
     .pn-pilares-wrap{grid-template-columns:1fr;min-height:auto}
     #v2 .g3-custom{height:auto}
-    #v2 .g3-custom > div{height:auto;max-height:520px}
+    #v2 .g3-custom > div{height:auto;max-height:none}
     .tg{grid-template-columns:repeat(3,196px);gap:18px 24px}
     .tg .tc{width:196px;height:196px}
 }
@@ -432,7 +454,7 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
     </div>
 </div>
 
-<!-- POP-UP DE DETALHAMENTO DA INICIATIVA -->
+<!-- POP-UP DE DETALHAMENTO (INICIATIVA OU MACROINDICADORES) -->
 <div id="ini-modal" class="modal-bg" role="dialog" aria-modal="true" onclick="if(event.target===this)fechaModal()">
     <div class="modal-box" id="ini-modal-box"></div>
 </div>
@@ -506,6 +528,314 @@ const PMA_INFO={
   }
 };
 
+/* --- DADOS FIXOS DAS METAS PNM 2050 (PÁGINAS 113 A 117) --- */
+const PNM_URL = 'https://www.gov.br/mme/pt-br/assuntos/secretarias/geologia-mineracao-e-transformacao-mineral/pnm-2050';
+
+const METAS_MACRO = [
+  {
+    aba: 'PIB Nacional',
+    titulo: 'Participação da Mineração no PIB Nacional',
+    sub: 'Impacto estrutural do setor mineral na economia brasileira',
+    tipo: 'line',
+    unit: '%',
+    minY: 2.5, maxY: 5.0, ticks: [2.5, 3.0, 3.5, 4.0, 4.5, 5.0],
+    pts: [
+      { lbl: 'Atual (2021)', v: 3.3, atual: true },
+      { lbl: '2030', v: 3.6 },
+      { lbl: '2040', v: 4.0 },
+      { lbl: '2050', v: 4.5 }
+    ],
+    dadosFonte: 'IBGE'
+  },
+  {
+    aba: 'Emprego Formal',
+    titulo: 'Empregos Diretos no Setor Mineral (Extrativa + Transformação)',
+    sub: 'Geração de emprego direto e formalização do trabalho',
+    tipo: 'line',
+    unit: 'emp',
+    minY: 900000, maxY: 1500000, ticks: [900000, 1050000, 1200000, 1350000, 1500000],
+    pts: [
+      { lbl: 'Atual (2024)', v: 1022055, atual: true },
+      { lbl: '2030', v: 1115000 },
+      { lbl: '2040', v: 1240000 },
+      { lbl: '2050', v: 1395000 }
+    ],
+    dadosFonte: 'ANM e RAIS/CAGED'
+  }
+];
+
+const METAS_OE = {
+  1: [
+    {
+      aba: 'Fechamento Analisados',
+      titulo: 'Percentual de Planos de Fechamento de Mina Analisados pela ANM',
+      sub: 'Capacidade institucional da ANM para análise e avaliação de fechamento de mina',
+      tipo: 'bar',
+      unit: '%',
+      minY: 0, maxY: 100, ticks: [0, 25, 50, 75, 100],
+      pts: [
+        { lbl: 'Atual (2025)', v: 0.18, atual: true },
+        { lbl: '2030', v: 5 },
+        { lbl: '2040', v: 50 },
+        { lbl: '2050', v: 100 }
+      ],
+      dadosFonte: 'ANM'
+    },
+    {
+      aba: 'Fechamento Fiscalizados',
+      titulo: 'Percentual de Planos de Fechamento de Mina Fiscalizados pela ANM',
+      sub: 'Capacidade institucional da ANM de fiscalizar a implementação dos planos',
+      tipo: 'bar',
+      unit: '%',
+      minY: 0, maxY: 100, ticks: [0, 25, 50, 75, 100],
+      pts: [
+        { lbl: 'Atual (2025)', v: 0, atual: true },
+        { lbl: '2030', v: 5 },
+        { lbl: '2040', v: 50 },
+        { lbl: '2050', v: 100 }
+      ],
+      dadosFonte: 'ANM'
+    },
+    {
+      aba: 'Aumento do IDHM',
+      titulo: 'Aumento do IDHM em Municípios com Atividade Minerária',
+      sub: 'Incremento percentual por ciclo frente ao período de referência anterior',
+      badge: 'Atual (2024): Em consolidação',
+      tipo: 'bar',
+      unit: '+%',
+      minY: 0, maxY: 10, ticks: [0, 2.5, 5, 7.5, 10],
+      pts: [
+        { lbl: '2030 (vs 2024)', v: 4.4 },
+        { lbl: '2040 (vs 2030)', v: 7.5 },
+        { lbl: '2050 (vs 2040)', v: 5.0 }
+      ],
+      dadosFonte: 'IBGE'
+    }
+  ],
+  2: [
+    {
+      aba: 'Mapeamento 1:100.000',
+      titulo: 'Percentual do Território Nacional Mapeado na Escala 1:100.000',
+      sub: 'Mapeamento geológico em escala 1:100.000 ou de maior detalhe (horizonte 2035–2055)',
+      tipo: 'line',
+      unit: '%',
+      minY: 20, maxY: 60, ticks: [20, 30, 40, 50, 60],
+      pts: [
+        { lbl: 'Atual (2025)', v: 28, atual: true },
+        { lbl: '2035', v: 36 },
+        { lbl: '2045', v: 44 },
+        { lbl: '2055', v: 52 }
+      ],
+      dadosFonte: 'SGB'
+    },
+    {
+      aba: 'Pesquisa Mineral',
+      titulo: 'Investimentos em Pesquisa Mineral (R$ Bilhões)',
+      sub: 'Investimentos vinculados a processos minerários na fase de autorização de pesquisa',
+      tipo: 'bar',
+      unit: 'bi',
+      minY: 0, maxY: 3.0, ticks: [0, 0.75, 1.5, 2.25, 3.0],
+      pts: [
+        { lbl: 'Atual (2024)', v: 1.5, atual: true },
+        { lbl: '2030', v: 2.0 },
+        { lbl: '2040', v: 2.5 },
+        { lbl: '2050', v: 2.7 }
+      ],
+      dadosFonte: 'ANM'
+    }
+  ],
+  3: [
+    {
+      aba: 'Intensidade PD&I',
+      titulo: 'Intensidade Tecnológica em PD&I do Setor Mineral',
+      sub: 'Percentual da receita de vendas investido em Pesquisa, Desenvolvimento e Inovação',
+      tipo: 'multi',
+      unit: '%2',
+      minY: 0, maxY: 1.4, ticks: [0, 0.35, 0.70, 1.05, 1.40],
+      lbls: ['Atual (22/23)', '2030', '2040', '2050'],
+      series: [
+        { nome: 'Extrativa', c: '#0f4147', v: [0.30, 0.50, 1.00, 1.25] },
+        { nome: 'Metalurgia', c: '#ce8f33', v: [0.24, 0.35, 0.50, 0.70] },
+        { nome: 'Transf. Não Metálicos', c: '#00873E', v: [0.50, 0.55, 0.60, 0.65] }
+      ],
+      dadosFonte: 'PINTEC Semestral (IBGE) e estimativas setoriais'
+    },
+    {
+      aba: 'Transformação no PIB',
+      titulo: 'Participação da Indústria de Transformação no PIB Mineral',
+      sub: 'Peso das etapas industriais de maior valor agregado na cadeia mineral',
+      tipo: 'line',
+      unit: '%',
+      minY: 45, maxY: 70, ticks: [45, 50, 55, 60, 65, 70],
+      pts: [
+        { lbl: 'Atual (2021)', v: 51.5, atual: true },
+        { lbl: '2030', v: 54 },
+        { lbl: '2040', v: 58 },
+        { lbl: '2050', v: 65 }
+      ],
+      dadosFonte: 'IBGE'
+    }
+  ],
+  4: [
+    {
+      aba: 'Tempo de Análise',
+      titulo: 'Tempo Médio de Análise de Processos Minerários (Dias)',
+      sub: 'Meta de redução contínua do prazo médio de análise regulatória',
+      tipo: 'line',
+      unit: 'dias',
+      minY: 500, maxY: 1700, ticks: [500, 800, 1100, 1400, 1700],
+      pts: [
+        { lbl: 'Atual', v: 1563, atual: true },
+        { lbl: '2030', v: 1300 },
+        { lbl: '2040', v: 980 },
+        { lbl: '2050', v: 780 }
+      ],
+      dadosFonte: 'ANM'
+    }
+  ],
+  5: [
+    {
+      aba: 'Minerais Críticos',
+      titulo: 'Participação Brasileira na Produção Mundial de Minerais Críticos',
+      sub: 'Média simples das participações na produção mundial de substâncias críticas e estratégicas',
+      tipo: 'line',
+      unit: '%',
+      minY: 6, maxY: 14, ticks: [6, 8, 10, 12, 14],
+      pts: [
+        { lbl: 'Atual (24/25)', v: 8.3, atual: true },
+        { lbl: '2030', v: 9.0 },
+        { lbl: '2040', v: 10.5 },
+        { lbl: '2050', v: 12.2 }
+      ],
+      dadosFonte: 'ANM e USGS'
+    },
+    {
+      aba: 'Dependência PK',
+      titulo: 'Redução do Índice de Dependência Externa PK (Fertilizantes)',
+      sub: 'Percentual da dependência externa brasileira de insumos PK para fertilizantes',
+      tipo: 'line',
+      unit: '%',
+      minY: 20, maxY: 100, ticks: [20, 40, 60, 80, 100],
+      pts: [
+        { lbl: 'Atual', v: 87.3, atual: true },
+        { lbl: '2030', v: 53.8 },
+        { lbl: '2040', v: 37.3 },
+        { lbl: '2050', v: 34.9 }
+      ],
+      dadosFonte: 'ANM, USGS e SNGM/MME'
+    }
+  ]
+};
+
+function fmtMeta(v, unit, axis){
+  const br = (n, d) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  if(unit === '%') return (Number.isInteger(v) ? v : br(v, v < 1 && v > 0 ? 2 : 1)) + '%';
+  if(unit === '%2') return br(v, 2) + '%';
+  if(unit === '+%') return '+' + (Number.isInteger(v) ? v : br(v, 1)) + '%';
+  if(unit === 'bi') return axis ? 'R$ ' + br(v, v % 1 === 0 ? 0 : 1) + ' bi' : 'R$ ' + br(v, v % 1 === 0 ? 0 : 1) + ' bi';
+  if(unit === 'dias') return Math.round(v).toLocaleString('pt-BR') + (axis ? '' : ' d');
+  if(unit === 'emp') return axis ? br(v / 1000000, 2) + ' mi' : Math.round(v).toLocaleString('pt-BR');
+  return String(v);
+}
+
+function renderMetaChart(m){
+  const W = 520, H = 232, ml = 58, mr = 26, mt = 24, mb = 34;
+  const cw = W - ml - mr, ch = H - mt - mb;
+  const yOf = v => mt + ch - ((v - m.minY) / (m.maxY - m.minY)) * ch;
+  let svg = '';
+
+  /* Grade horizontal e eixo Y */
+  m.ticks.forEach(t => {
+    const y = yOf(t).toFixed(1);
+    svg += `<line x1="${ml}" y1="${y}" x2="${W - mr}" y2="${y}" stroke="#CBD5E1" stroke-width="1"/>`;
+    svg += `<text x="${ml - 8}" y="${Number(y) + 3.5}" text-anchor="end" font-size="10" font-weight="600" fill="#475569">${esc(fmtMeta(t, m.unit, true))}</text>`;
+  });
+
+  let legHtml = '';
+
+  if(m.tipo === 'line'){
+    const n = m.pts.length;
+    const xOf = idx => ml + (n === 1 ? cw / 2 : (cw * (idx + 0.35)) / (n - 0.3));
+    const coords = m.pts.map((p, idx) => [xOf(idx), yOf(p.v), p]);
+
+    /* Linha tracejada de trajetória do cenário desejado */
+    svg += `<polyline points="${coords.map(c => c[0].toFixed(1) + ',' + c[1].toFixed(1)).join(' ')}" fill="none" stroke="#00873E" stroke-width="2" stroke-dasharray="5 4" opacity=".65"/>`;
+
+    coords.forEach(([x, y, p]) => {
+      const lblVal = fmtMeta(p.v, m.unit, false);
+      const valY = y < mt + 18 ? y + 18 : y - 11;
+      if(p.atual){
+        svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="#475569" stroke="#fff" stroke-width="1.5"><title>${esc(p.lbl)}: ${esc(lblVal)}</title></circle>`;
+        svg += `<text x="${x.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">${esc(lblVal)}</text>`;
+      } else {
+        svg += `<rect x="${(x - 5).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="10" height="10" rx="1.5" fill="#00873E" stroke="#fff" stroke-width="1.2"><title>Meta ${esc(p.lbl)}: ${esc(lblVal)}</title></rect>`;
+        svg += `<text x="${x.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#00873E">${esc(lblVal)}</text>`;
+      }
+      svg += `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${esc(p.lbl)}</text>`;
+    });
+
+    legHtml = `
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="#475569"/></svg> Atual</span>
+      <span><svg width="14" height="14"><rect x="2.5" y="2.5" width="9" height="9" rx="1.5" fill="#00873E"/></svg> Cenário desejado PNM 2050</span>`;
+  } else if(m.tipo === 'bar'){
+    const n = m.pts.length;
+    const slot = cw / n;
+    const bw = Math.min(54, slot * 0.5);
+    const yBase = yOf(m.minY);
+
+    m.pts.forEach((p, idx) => {
+      const cx = ml + slot * idx + slot / 2;
+      const y = yOf(p.v);
+      const bh = Math.max(p.v > m.minY ? 3 : 0, yBase - y);
+      const fill = p.atual ? '#64748B' : '#00873E';
+      const lblVal = fmtMeta(p.v, m.unit, false);
+      svg += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(yBase - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${fill}"><title>${esc(p.lbl)}: ${esc(lblVal)}</title></rect>`;
+      svg += `<text x="${cx.toFixed(1)}" y="${(yBase - bh - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${p.atual ? '#334155' : '#00873E'}">${esc(lblVal)}</text>`;
+      svg += `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${esc(p.lbl)}</text>`;
+    });
+
+    const temAtual = m.pts.some(p => p.atual);
+    legHtml = (temAtual ? `<span><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" rx="2" fill="#64748B"/></svg> Atual</span>` : '')
+      + `<span><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" rx="2" fill="#00873E"/></svg> Cenário desejado PNM 2050</span>`;
+  } else if(m.tipo === 'multi'){
+    const n = m.lbls.length;
+    const xOf = idx => ml + (cw * (idx + 0.35)) / (n - 0.3);
+
+    m.lbls.forEach((lb, idx) => {
+      svg += `<text x="${xOf(idx).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${esc(lb)}</text>`;
+    });
+
+    m.series.forEach((sr, si) => {
+      const coords = sr.v.map((val, idx) => [xOf(idx), yOf(val), val, idx]);
+      svg += `<polyline points="${coords.map(c => c[0].toFixed(1) + ',' + c[1].toFixed(1)).join(' ')}" fill="none" stroke="${sr.c}" stroke-width="2.2"/>`;
+      coords.forEach(([x, y, val, idx]) => {
+        const lblVal = fmtMeta(val, m.unit, false);
+        const dy = (idx === 0 && si === 1) ? 14 : (idx === 1 && si === 0 ? 14 : -9);
+        if(idx === 0){
+          svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${sr.c}" stroke="#fff" stroke-width="1.2"><title>${esc(sr.nome)} (${esc(m.lbls[idx])}): ${esc(lblVal)}</title></circle>`;
+        } else {
+          svg += `<rect x="${(x - 4.2).toFixed(1)}" y="${(y - 4.2).toFixed(1)}" width="8.4" height="8.4" rx="1.2" fill="${sr.c}" stroke="#fff" stroke-width="1"><title>${esc(sr.nome)} (${esc(m.lbls[idx])}): ${esc(lblVal)}</title></rect>`;
+        }
+        svg += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${sr.c}">${esc(lblVal)}</text>`;
+      });
+    });
+
+    legHtml = m.series.map(sr => `<span><svg width="16" height="12"><line x1="0" y1="6" x2="16" y2="6" stroke="${sr.c}" stroke-width="2.4"/><rect x="5" y="3" width="6" height="6" fill="${sr.c}"/></svg> ${esc(sr.nome)}</span>`).join('');
+  }
+
+  return `
+    <div class="meta-wrap">
+      <div class="meta-hdr">
+        <div class="meta-title">${esc(m.titulo)}</div>
+        ${m.sub ? `<div class="meta-sub">${esc(m.sub)}</div>` : ''}
+        ${m.badge ? `<span class="meta-badge">${esc(m.badge)}</span>` : ''}
+      </div>
+      <svg class="meta-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.titulo)}">${svg}</svg>
+      <div class="meta-leg">${legHtml}</div>
+      <div class="meta-src">Fonte: <a href="${PNM_URL}" target="_blank" rel="noopener noreferrer">Plano Nacional de Mineração 2050</a>${m.dadosFonte ? ` &middot; Dados: ${esc(m.dadosFonte)}` : ''}</div>
+    </div>`;
+}
+
 /* MAPA DOS ARQUIVOS PNG (PASTA img/icones/) */
 const IC={
   planta: 'img/icones/socioambiental.png',
@@ -533,8 +863,8 @@ const VISU=[
 
 const VIS=n=>{const v=VISU.find(x=>x[0].test(n))||[0,'tcm','eng'];return[v[1],IC[v[2]]]};
 
-/* Estado Global com controle de origem (root / prev), painel ativo do PMA e filtros da planilha */
-const S={tab:0, root:0, prev:0, pnTab:'PILARES', pmaView:'INI', oe:1, tema:null, dz:null, dr:null, ini:null, iniQ:'', iniSt:'', iniNat:''};
+/* Estado Global com controle de origem (root / prev), painel ativo do PMA, meta selecionada e filtros */
+const S={tab:0, root:0, prev:0, pnTab:'PILARES', pmaView:'INI', oe:1, metaIdx:0, tema:null, dz:null, dr:null, ini:null, iniQ:'', iniSt:'', iniNat:''};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uniq=a=>[...new Set(a)];
@@ -580,6 +910,7 @@ function render(){[r0, r1, r2, r3, r4, r5][S.tab]()}
 /* Helpers de Navegação Contextual */
 function abreOE(id, from){
     S.oe = id;
+    S.metaIdx = 0;
     go(2, from);
 }
 function abreMapa(from){
@@ -605,7 +936,9 @@ function abreModal(id){
     const i=DATA.ini.find(x=>x.id===id);
     if(!i)return;
     const m=v=>v?esc(v):'<i style="opacity:.8">Não informado</i>';
-    $('ini-modal-box').innerHTML=`
+    const box = $('ini-modal-box');
+    box.classList.remove('wide');
+    box.innerHTML=`
         <div class="modal-hdr">
             <div class="modal-title">
                 <span class="modal-id">${esc(i.id)}</span>
@@ -629,6 +962,28 @@ function abreModal(id){
         </div>`;
     $('ini-modal').classList.add('open');
 }
+
+/* --- MODAL DE INDICADORES MACROECONÔMICOS TRANSVERSAIS (PNM 2050) --- */
+function abreMacroModal(){
+    const box = $('ini-modal-box');
+    box.classList.add('wide');
+    box.innerHTML=`
+        <div class="modal-hdr">
+            <div class="modal-title">
+                <span class="modal-id">PNM 2050</span>
+                <h3>Indicadores Macroeconômicos Transversais</h3>
+            </div>
+            <button class="modal-close" onclick="fechaModal()" title="Fechar" aria-label="Fechar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="macro-note">Indicadores estruturais de impacto macroeconômico transversais a todos os Objetivos Estratégicos do Plano Nacional de Mineração 2050.</div>
+            <div class="macro-grid">
+                ${METAS_MACRO.map(m => renderMetaChart(m)).join('')}
+            </div>
+        </div>`;
+    $('ini-modal').classList.add('open');
+}
+
 function fechaModal(){
     const el=$('ini-modal');
     if(el)el.classList.remove('open');
@@ -909,7 +1264,8 @@ function radar(){
  $('rad').innerHTML=s}
 
 /* --- SUBPÁGINA 2: OBJETIVOS ESTRATÉGICOS --- */
-function selOE(k){S.oe=k;r2()}
+function selOE(k){S.oe=k;S.metaIdx=0;r2()}
+function selMeta(idx){S.metaIdx=idx;r2()}
 
 function r2(){
  const l=F(),o=DATA.oe.find(x=>x.id===S.oe),v=l.filter(i=>i.oeV===o.id).sort((x,y)=>x.id.localeCompare(y.id));
@@ -919,12 +1275,19 @@ function r2(){
  const origemNome = S.prev === 1 ? 'Plano de Metas e Ações 2027' : 'Plano Nacional de Mineração 2050';
  const voltaAcao = S.prev === 1 ? 'go(1)' : "S.pnTab='OBJ. ESTRAT.'; go(0)";
 
+ const metas = METAS_OE[o.id] || [];
+ if(S.metaIdx >= metas.length) S.metaIdx = 0;
+ const metaAtual = metas[S.metaIdx];
+
  $('v2').innerHTML=`
  <div class="subbar">
    <div class="subbar-left">
      <button class="btn" onclick="${voltaAcao}">&#8592; Voltar para ${origemNome}</button>
      <div class="crumb"><span>${origemNome}</span><span class="sep">&#8250;</span><b>Objetivos Estratégicos</b></div>
    </div>
+   <button class="btn-macro" onclick="abreMacroModal()" title="Ver Indicadores Macroeconômicos Transversais (PIB e Emprego Formal)">
+     <span>Indicadores Macroeconômicos (PNM 2050) &#8599;</span>
+   </button>
  </div>
  <div class="g5">${DATA.oe.map(x=>`<div class="oc ${x.id===S.oe?'on':''}" onclick="selOE(${x.id})"><b>Objetivo Estratégico ${x.id}</b><span>${esc(x.nome)}</span></div>`).join('')}</div>
  <div class="g3-custom">
@@ -938,8 +1301,14 @@ function r2(){
             <div class="sc"><div class="vis">${o.visao.length?o.visao.map(x=>`<details class="vis-item" name="vis-acc"><summary><span>${esc(x.t)}</span><svg class="vis-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="vis-desc">${esc(x.d)}</div></details>`).join(''):'<div style="font-size:12px;color:#777;text-align:center;padding:12px">Nenhum tópico cadastrado.</div>'}</div></div>
         </div>
     </div>
-    <div class="card g"><div class="ct">Metas PNM 2050</div><div class="mt"><span>Meta 1</span><span>Meta 2</span><span>Meta 3</span></div>
-    <div class="empty">Os dados das metas do PNM 2050 (cenário desejado × valor atual) ainda não constam na planilha. Ao incluí-los, o gráfico de evolução aparece aqui.</div></div>
+
+    <div class="card g">
+        <div class="ct">Metas PNM 2050</div>
+        <div class="mt">
+            ${metas.map((m, idx) => `<button class="${idx===S.metaIdx?'on':''}" onclick="selMeta(${idx})" title="${esc(m.titulo)}">${esc(m.aba)}</button>`).join('')}
+        </div>
+        ${metaAtual ? renderMetaChart(metaAtual) : '<div class="empty">Nenhuma meta cadastrada para este objetivo.</div>'}
+    </div>
     
     <div class="card g"><div class="ct">Iniciativas do PMA 2027 vinculadas</div><div class="sc"><ul class="il">${v.length?v.map(i=>`<li onclick="abreModal('${esc(i.id)}')" title="${esc(i.sit||'Outras')} — Clique para ver detalhes: ${esc(i.nome)}">${stIcon(i)}<span style="flex:1">${esc(i.curto||i.nome)}</span><em>${ADER[i.ader==null?3:i.ader]}</em></li>`).join(''):'<li style="cursor:default">Nenhuma iniciativa com os filtros atuais.</li>'}</ul></div>
     <div class="tot"><div style="background:var(--teal)"><b>${v.length}</b>Total</div><div style="background:#00873E"><b>${conc}</b>Concluídas</div><div style="background:#F39C12"><b>${exec}</b>Em execução</div><div style="background:#7A7A7A"><b>${out}</b>Outras</div></div></div>
