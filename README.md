@@ -2,6 +2,8 @@
 
 Painel interativo desenvolvido pela **Secretaria Nacional de Geologia, Mineração e Transformação Mineral (SNGM/MME)** a partir dos dados elaborados pelo **Departamento de Planejamento e Política Mineral (DPPM/MME)** para acompanhamento da execução do **PMA 2027** e seu alinhamento ao **Plano Nacional de Mineração 2050 (PNM 2050)**.
 
+🔗 **Acesse o painel online:** [Visualizar Dashboard PMA 2027 (GitHub Pages)](https://eduardohcsdev.github.io/pma-2027-dashboard/)
+
 ---
 
 ## Arquitetura e Fluxo de Atualização
