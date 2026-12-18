@@ -39,8 +39,8 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .main{display:flex;flex-direction:column;gap:var(--g);min-width:0;flex:1}
 .tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:5px;box-shadow:var(--sh)}
 .tabs.hide{display:none}
-.tab{background:transparent;color:#475569;border:0;border-radius:6px;padding:10px 16px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.tab small{font-size:10.5px;font-weight:600;text-transform:none;letter-spacing:.1px;opacity:.78}
+.tab{background:transparent;color:#475569;border:0;border-radius:6px;padding:10px 16px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tab small{font-size:11.5px;font-weight:600;text-transform:none;letter-spacing:.1px;opacity:.78}
 .tab.on{background:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(15,65,71,.22)}
 .tab.on small{opacity:.88}
 .tab:hover:not(.on){background:#EDF3F5;color:var(--teal)}
@@ -65,37 +65,37 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 /* LAYOUT: ABA PLANO DE METAS (#v1) - 3 Colunas (Intro | 4 Botões KPI | Painel Dinâmico) */
 .pma-layout{display:grid;grid-template-columns:1fr 245px 1.65fr;gap:var(--g);align-items:stretch;min-height:540px}
 .pma-intro{justify-content:center;padding:22px 22px;gap:12px;border-top:4px solid var(--teal)}
-.pma-intro .ct{color:var(--teal);font-size:14px;margin-bottom:2px}
-.pma-intro .txt{font-size:12.3px;line-height:1.58}
+.pma-intro .ct{color:var(--teal);font-size:16px;margin-bottom:2px}
+.pma-intro .txt{font-size:14px;line-height:1.6}
 .pma-kpis{display:flex;flex-direction:column;gap:var(--g)}
 .pma-kpi{flex:1;background:#fff;color:var(--teal);border:1px solid var(--bd);border-left:4px solid var(--teal);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;box-shadow:var(--sh);cursor:pointer;transition:transform .18s,background .18s,color .18s,border-color .18s,box-shadow .18s;position:relative}
 .pma-kpi:hover:not(.on){transform:translateY(-2px);background:#EDF3F5;border-color:var(--teal);box-shadow:0 6px 14px -4px rgba(15,65,71,.18)}
 .pma-kpi.on{background:var(--teal);color:#fff;border-color:var(--teald);border-left-color:var(--teald);box-shadow:0 8px 16px -4px rgba(10,44,48,.3)}
-.pma-kpi h4{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;line-height:1.25}
-.pma-kpi b{font-size:28px;font-weight:900;line-height:1.1;margin:2px 0}
-.pma-kpi small{font-size:11px;font-weight:600;color:#64748B}
+.pma-kpi h4{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;line-height:1.25}
+.pma-kpi b{font-size:30px;font-weight:900;line-height:1.1;margin:2px 0}
+.pma-kpi small{font-size:12.5px;font-weight:600;color:#64748B}
 .pma-kpi.on small{color:rgba(255,255,255,.85)}
-.pma-kpi .kpi-link{margin-top:4px;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:#EDF3F5;color:var(--teal);padding:3px 9px;border-radius:12px;transition:background .18s,color .18s}
+.pma-kpi .kpi-link{margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:#EDF3F5;color:var(--teal);padding:3px 9px;border-radius:12px;transition:background .18s,color .18s}
 .pma-kpi.on .kpi-link{background:rgba(255,255,255,.18);color:#fff}
 .pma-radar{justify-content:space-between;padding:18px 20px;border-top:4px solid var(--teal)}
-.pma-radar .ct{color:var(--teal);font-size:14.5px}
-.pma-rad-hint{font-size:11px;color:#64748B;text-align:center;font-weight:600;margin-top:-4px}
+.pma-radar .ct{color:var(--teal);font-size:16px}
+.pma-rad-hint{font-size:12.5px;color:#64748B;text-align:center;font-weight:600;margin-top:-4px}
 
 /* Tela Explicativa na Direita do Plano de Metas */
 .pma-exp{display:flex;flex-direction:column;justify-content:space-between;gap:18px;flex:1;padding:6px 4px;animation:fade .25s ease}
 .pma-exp-head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border-bottom:1px solid var(--bd);padding-bottom:14px}
-.pma-exp-tag{background:#EDF3F5;color:var(--teal);border:1px solid #CBD5E1;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:4px 12px;border-radius:20px}
-.pma-exp-title{font-size:18px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.3px}
+.pma-exp-tag{background:#EDF3F5;color:var(--teal);border:1px solid #CBD5E1;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:4px 12px;border-radius:20px}
+.pma-exp-title{font-size:20px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.3px}
 .pma-exp-body{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
 .pma-exp-box{background:#F8FAFC;border:1px solid var(--bd);border-left:4px solid var(--teal);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.pma-exp-box p{font-size:13px;line-height:1.68;color:#333;text-align:justify}
+.pma-exp-box p{font-size:15px;line-height:1.68;color:#333;text-align:justify}
 .pma-exp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pma-exp-stats.s4{grid-template-columns:repeat(4,1fr)}
 .pma-stat{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:3px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.pma-stat b{font-size:22px;font-weight:900;color:var(--teal);line-height:1.1}
-.pma-stat span{font-size:10.5px;font-weight:700;text-transform:uppercase;color:#64748B;letter-spacing:.3px}
+.pma-stat b{font-size:24px;font-weight:900;color:var(--teal);line-height:1.1}
+.pma-stat span{font-size:12px;font-weight:700;text-transform:uppercase;color:#64748B;letter-spacing:.3px}
 .pma-exp-foot{display:flex;justify-content:center;padding-top:6px}
-.btn-lg{padding:11px 22px;font-size:12px;letter-spacing:.4px;box-shadow:0 3px 8px rgba(15,65,71,.22)}
+.btn-lg{padding:11px 22px;font-size:13.5px;letter-spacing:.4px;box-shadow:0 3px 8px rgba(15,65,71,.22)}
 
 /* SUBPÁGINA 5: TABELA / PLANILHA DE INICIATIVAS (#v5) */
 .tbl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid #E2E8F0}
@@ -135,7 +135,7 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g)}
 .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--g)}
 .rad{width:100%;max-width:740px;height:auto;margin:0 auto}
-.leg{display:flex;justify-content:center;gap:18px;font-size:11px;flex-wrap:wrap}
+.leg{display:flex;justify-content:center;gap:18px;font-size:12.5px;flex-wrap:wrap}
 
 /* Obj Estratégicos Box */
 .oc{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:12px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:5px;justify-content:center;transition:.15s;min-height:92px;box-shadow:var(--sh)}
@@ -240,9 +240,9 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .pn-tg{grid-template-columns:repeat(3,188px);gap:16px 24px;padding:8px 4px}
 .pn-tg .tc{width:188px;height:188px;padding:12px 14px;gap:4px}
 .pn-tg .ti{width:25px;height:25px}
-.pn-tg .tc b{font-size:10px;line-height:1.15;max-width:156px}
+.pn-tg .tc b{font-size:11px;line-height:1.15;max-width:160px}
 .pn-tg .tc-sep{width:52%;margin:1px 0}
-.pn-tg .tc-stats span{font-size:9.8px;line-height:1.25}
+.pn-tg .tc-stats span{font-size:10.5px;line-height:1.25}
 
 .btn{background:var(--teal);color:#fff;border:0;padding:8px 14px;font-size:11px;font-weight:700;border-radius:6px;cursor:pointer;text-transform:uppercase;transition:.2s;white-space:nowrap}
 .btn:hover{background:var(--teald)}
@@ -323,19 +323,21 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .pn-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:var(--g);align-items:stretch;min-height:540px}
 .pn-left{display:flex;flex-direction:column;gap:var(--g)}
 .pn-left .card:first-child{border-top:4px solid var(--teal)}
+.pn-left .ct{font-size:15px}
+.pn-left .txt{font-size:14.5px;line-height:1.6}
 .pn-right{display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:var(--r);background:#fff;overflow:hidden;box-shadow:var(--sh)}
-.pn-right-hdr{background:var(--teal);padding:10px 16px;font-size:12px;font-weight:800;text-transform:uppercase;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;letter-spacing:.4px}
+.pn-right-hdr{background:var(--teal);padding:10px 16px;font-size:13.5px;font-weight:800;text-transform:uppercase;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;letter-spacing:.4px}
 .pn-right-hdr span{flex:1;text-align:center}
 .pn-right-body{padding:20px;flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;gap:12px}
 .pn-hint{font-size:11.5px;color:#64748B;text-align:center;font-weight:600}
 
 /* Botões internos do PNM 2050 */
 .pn-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}
-.pn-tab{background:#E2E8F0;color:#475569;border:0;padding:10px 8px;font-size:11.5px;font-weight:700;border-radius:5px;cursor:pointer;text-transform:uppercase;transition:.2s}
+.pn-tab{background:#E2E8F0;color:#475569;border:0;padding:10px 8px;font-size:12.5px;font-weight:700;border-radius:5px;cursor:pointer;text-transform:uppercase;transition:.2s}
 .pn-tab:hover{background:#CBD5E1;color:var(--teal)}
 .pn-tab.on{background:var(--teal);color:#fff;box-shadow:0 2px 4px rgba(15,65,71,.22)}
 .pn-desc-box{background:#F8FAFC;border:1px solid var(--bd);border-left:3px solid var(--teal);border-radius:6px;padding:14px;margin-top:6px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.pn-desc-box p{font-size:12.3px;line-height:1.58;color:#333;text-align:justify}
+.pn-desc-box p{font-size:14px;line-height:1.58;color:#333;text-align:justify}
 
 /* Layout Pilares (4 Colunas Verticais Simétricas como no Modelo) */
 .pn-pilares-wrap{
@@ -362,7 +364,7 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
   transition:.2s;
 }
 .pn-pilar-title{
-  font-size:12.5px;
+  font-size:14.5px;
   font-weight:800;
   line-height:1.3;
   text-transform:uppercase;
@@ -375,7 +377,7 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
   border-bottom:1px solid rgba(255,255,255,.24);
 }
 .pn-pilar-desc{
-  font-size:12px;
+  font-size:14px;
   opacity:.92;
   line-height:1.55;
 }
@@ -385,14 +387,14 @@ body{background:var(--bg);color:#222;padding:14px 20px;min-height:100vh;display:
 .pn-oe-card{background:var(--teal);color:#fff;border:1px solid var(--teald);border-radius:8px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 2px 6px rgba(15,65,71,.14);transition:transform .18s,background .18s,box-shadow .18s;cursor:pointer}
 .pn-oe-card:hover{transform:translateX(4px);background:var(--teald);box-shadow:0 6px 14px rgba(15,65,71,.24)}
 .pn-oe-body{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
-.pn-oe-idx{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;opacity:.85}
-.pn-oe-title{font-size:14px;font-weight:800;line-height:1.25}
+.pn-oe-idx{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;opacity:.85}
+.pn-oe-title{font-size:16px;font-weight:800;line-height:1.25}
 .pn-oe-sub{font-size:11.5px;opacity:.85;line-height:1.35;max-width:560px}
 .pn-oe-go{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none;font-size:16px;font-weight:800;transition:background .18s,transform .18s}
 .pn-oe-card:hover .pn-oe-go{background:rgba(255,255,255,.26);transform:translateX(2px)}
 
 /* Faixa de aviso colada abaixo do cabeçalho direito (PNM 2050) */
-.pn-cta{display:flex;align-items:center;justify-content:center;gap:8px;background:#EDF3F5;border-bottom:1px solid var(--bd);padding:8px 16px;font-size:12px;font-weight:600;color:var(--teal);text-align:center;line-height:1.35}
+.pn-cta{display:flex;align-items:center;justify-content:center;gap:8px;background:#EDF3F5;border-bottom:1px solid var(--bd);padding:8px 16px;font-size:13.5px;font-weight:600;color:var(--teal);text-align:center;line-height:1.35}
 .pn-cta svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 @media(max-width:1100px){
@@ -887,6 +889,15 @@ const DIR={};DATA.dirs.forEach(d=>DIR[d.i]=d);const TEMAS=uniq(DATA.dirs.map(d=>
 const DESAFIOS=()=>uniq(DATA.dirs.filter(d=>d.tema===S.tema).map(d=>d.desafio));
 const desDe=l=>uniq(dirsDe(l).map(d=>DIR[d].desafio));
 
+/* Unidade responsável exibida na lista de iniciativas: apenas SNGM/MME, ANM ou SGB */
+const unidadeLista = u => {
+  const s = String(u || '').trim();
+  if (!s) return 'Não informada';
+  if (/\banm\b|ag[eê]ncia nacional de minera/i.test(s)) return 'ANM';
+  if (/\b(sgb|sbg|cprm|dgm|dht|dri|daf|direx)\b|servi[cç]o geol[oó]gico/i.test(s)) return 'SGB';
+  return 'SNGM/MME';
+};
+
 const stTipo = i => {
   const s = String(i.sit || '').toLowerCase();
   if (/conclu[ií]d/.test(s)) return 'conc';
@@ -1248,8 +1259,8 @@ function radar(){
   const anchor = Math.abs(c)<.2?'middle':c>0?'start':'end';
   const startY = ly + (lines.length > 1 && s_ang < 0 ? -6 : 4);
   const maxChars = Math.max(...lines.map(l => l.length));
-  const boxW = Math.round(maxChars * 5.7 + 16);
-  const boxH = lines.length * 13 + 10;
+  const boxW = Math.round(maxChars * 6.2 + 16);
+  const boxH = lines.length * 14 + 10;
   const boxX = anchor === 'middle' ? lx - boxW / 2 : (anchor === 'start' ? lx - 8 : lx - boxW + 8);
   const boxY = startY - 13;
 
@@ -1257,7 +1268,7 @@ function radar(){
   s+=`<title>Clique para abrir o Objetivo Estratégico ${oeId}: ${esc(lbl.replace(/\n/g,' '))}</title>`;
   s+=`<rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="6"/>`;
   lines.forEach((line, i) => {
-    s+=`<text x="${lx}" y="${startY + i*13}" font-size="10" font-weight="700" fill="#333" text-anchor="${anchor}">${line}</text>`;
+    s+=`<text x="${lx}" y="${startY + i*14}" font-size="11" font-weight="700" fill="#333" text-anchor="${anchor}">${line}</text>`;
   });
   s+=`</g>`;
  });
@@ -1321,7 +1332,7 @@ function r2(){
         ${metaAtual ? renderMetaChart(metaAtual) : '<div class="empty">Nenhuma meta cadastrada para este objetivo.</div>'}
     </div>
     
-    <div class="card g"><div class="ct">Iniciativas do PMA 2027 vinculadas</div><div class="sc"><ul class="il">${v.length?v.map(i=>`<li onclick="abreModal('${esc(i.id)}')" title="${esc(i.sit||'Outras')} — Clique para ver detalhes: ${esc(i.nome)}">${stIcon(i)}<span style="flex:1">${esc(i.curto||i.nome)}</span><em>${ADER[i.ader==null?3:i.ader]}</em></li>`).join(''):'<li style="cursor:default">Nenhuma iniciativa com os filtros atuais.</li>'}</ul></div>
+    <div class="card g"><div class="ct">Iniciativas do PMA 2027 vinculadas</div><div class="sc"><ul class="il">${v.length?v.map(i=>`<li onclick="abreModal('${esc(i.id)}')" title="${esc(i.sit||'Outras')} — Clique para ver detalhes: ${esc(i.nome)}">${stIcon(i)}<span style="flex:1">${esc(i.curto||i.nome)}</span></li>`).join(''):'<li style="cursor:default">Nenhuma iniciativa com os filtros atuais.</li>'}</ul></div>
     <div class="tot"><div style="background:var(--teal)"><b>${v.length}</b>Total</div><div style="background:#00873E"><b>${conc}</b>Concluídas</div><div style="background:#F39C12"><b>${exec}</b>Em execução</div><div style="background:#7A7A7A"><b>${out}</b>Outras</div></div></div>
  </div>`}
 
@@ -1394,7 +1405,7 @@ function filtraListaIni(){
    if(S.iniSt && String(i.sit||'Não informada') !== S.iniSt) return false;
    if(S.iniNat && String(i.nat||'Não informada') !== S.iniNat) return false;
    if(q){
-     const hay=[i.id, i.nome, i.curto, i.nat, i.unidade, i.sit].join(' ').toLowerCase();
+     const hay=[i.id, i.nome, i.curto, i.nat, i.unidade, unidadeLista(i.unidade), i.sit].join(' ').toLowerCase();
      if(!hay.includes(q)) return false;
    }
    return true;
@@ -1407,7 +1418,7 @@ function filtraListaIni(){
        <td class="col-id">${esc(i.id)}</td>
        <td class="col-nome">${esc(i.nome)}</td>
        <td class="col-nat">${esc(i.nat||'Não informada')}</td>
-       <td class="col-uni">${esc(i.unidade||'Não informada')}</td>
+       <td class="col-uni">${esc(unidadeLista(i.unidade))}</td>
        <td class="col-st"><span class="st-pill" style="background:${cor(i)}">${esc(i.sit||'Não informada')}</span></td>
      </tr>`).join('') : `<tr><td colspan="5" style="text-align:center;padding:24px;color:#64748B">Nenhuma iniciativa encontrada com os filtros selecionados.</td></tr>`;
  }
