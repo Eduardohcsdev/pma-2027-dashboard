@@ -957,7 +957,7 @@ function voltaDeTema(){
 function abreModal(id){
     const i=DATA.ini.find(x=>x.id===id);
     if(!i)return;
-    const m=v=>v?esc(v):'<i style="opacity:.8">Não informado</i>';
+    const m=v=>v?esc(v):'-';
     const box = $('ini-modal-box');
     box.classList.remove('wide');
     box.innerHTML=`
@@ -973,11 +973,11 @@ function abreModal(id){
                 <div class="bx l"><b>Breve descrição:</b> ${esc(i.desc||i.resultado||'Não informada')}</div>
                 <div class="row">
                     <div class="bx">Natureza<span>${esc(i.nat||'Não informada')}</span></div>
-                    <div class="bx">Unidade responsável<span>${esc(i.unidade||'Não informada')}</span></div>
+                    <div class="bx">Responsável<span>${esc(unidadeLista(i.unidade))}</span></div>
                 </div>
                 <div class="bx l"><b>Resultado esperado:</b> ${esc(i.resultado||'Não informado')}</div>
                 <div class="row">
-                    <div class="bx l"><b>Indicadores</b><br>Base: <i>não informada</i><br>Meta 6/2027: ${m(i.mj)}<br>Meta 12/2027: ${m(i.md)}</div>
+                    <div class="bx l"><b>Indicadores</b><br>Base: -<br>Meta 6/2027: ${m(i.mj)}<br>Meta 12/2027: ${m(i.md)}</div>
                     <div class="bx status-pill" style="background:${cor(i)}"><small>Status</small>${esc(i.sit||'Não informado')}</div>
                 </div>
             </div>
@@ -1370,7 +1370,7 @@ function selDr(id){S.dr=S.dr===id?null:id;S.ini=null;r4()}
 function selIni(id){S.ini=S.ini===id?null:id;r4()}
 function r4(){
  const l=F(),des=DESAFIOS(),dd=S.dz?DATA.dirs.filter(d=>d.tema===S.tema&&d.desafio===S.dz):[],li=S.dr?l.filter(i=>i.dirs.includes(S.dr)):[];
- const i=S.ini&&l.find(x=>x.id===S.ini),m=v=>v?esc(v):'<i style="opacity:.8">Não informado</i>',hint=t=>`<div class="hint">${t}</div>`;
+ const i=S.ini&&l.find(x=>x.id===S.ini),m=v=>v?esc(v):'-',hint=t=>`<div class="hint">${t}</div>`;
  const c1=des.map((n,k)=>{const x=DATA.dirs.filter(d=>d.tema===S.tema&&d.desafio===n).length;return `<div class="nb ${n===S.dz?'sel':''}" id="n-d${k}" onclick="selDz(${k})"><span>${esc(n)}</span><em>${pl(x,'diretriz','diretrizes')}</em></div>`}).join('');
  const c2=S.dz?dd.map(d=>{const c=l.filter(x=>x.dirs.includes(d.i)).length;return `<div class="nb w ${d.i===S.dr?'sel':''}" id="n-r${d.i}" onclick="selDr(${d.i})"><span><b>${d.i}</b> · ${esc(d.txt)}</span><em${c?'':' class="z"'}>${c?pl(c,'iniciativa','iniciativas'):'sem iniciativas no PMA 2027'}</em></div>`}).join(''):hint('Clique em um desafio para ver as diretrizes');
  const c3=S.dr?(li.length?li.map(x=>`<div class="nb w ${x.id===S.ini?'sel':''}" id="n-i-${x.id}" style="border-left:6px solid ${cor(x)}" onclick="selIni('${x.id}')"><span>${esc(x.curto||x.nome)}</span><em>${esc(x.sit)}</em></div>`).join(''):'<div class="nb none">Sem iniciativas no PMA 2027</div>'):hint('Clique em uma diretriz para ver as iniciativas');
@@ -1392,9 +1392,9 @@ function r4(){
  <div class="tcol"><div class="th">Desafios</div>${c1}</div><div class="tcol"><div class="th">Diretrizes</div>${c2}</div><div class="tcol"><div class="th">Iniciativas</div>${c3}</div></div></div>
  <div class="card g">${i?`<div class="dc"><div class="bx" style="font-size:12.5px">${esc(i.id)} · ${esc(i.nome)}</div>
  <div class="bx l"><b>Breve descrição:</b> ${esc(i.desc||i.resultado)}</div>
- <div class="row"><div class="bx">Natureza<span>${esc(i.nat)}</span></div><div class="bx">Unidade responsável<span>${esc(i.unidade)}</span></div></div>
+ <div class="row"><div class="bx">Natureza<span>${esc(i.nat)}</span></div><div class="bx">Responsável<span>${esc(unidadeLista(i.unidade))}</span></div></div>
  <div class="bx l"><b>Resultado esperado:</b> ${esc(i.resultado)}</div>
- <div class="row"><div class="bx l"><b>Indicadores</b><br>Base: <i>não informada</i><br>Meta 6/2027: ${m(i.mj)}<br>Meta 12/2027: ${m(i.md)}</div><div class="bx" style="background:${cor(i)};display:flex;align-items:center;justify-content:center">Status:<br>${esc(i.sit)}</div></div></div>`:'<div class="ct">Detalhes da iniciativa</div><div class="empty">Navegue pela árvore (desafio → diretriz → iniciativa) e clique em uma iniciativa para ver os detalhes.</div>'}</div></div>`;
+ <div class="row"><div class="bx l"><b>Indicadores</b><br>Base: -<br>Meta 6/2027: ${m(i.mj)}<br>Meta 12/2027: ${m(i.md)}</div><div class="bx" style="background:${cor(i)};display:flex;align-items:center;justify-content:center">Status:<br>${esc(i.sit)}</div></div></div>`:'<div class="ct">Detalhes da iniciativa</div><div class="empty">Navegue pela árvore (desafio → diretriz → iniciativa) e clique em uma iniciativa para ver os detalhes.</div>'}</div></div>`;
  requestAnimationFrame(liga)}
 
 /* --- SUBPÁGINA 5: LISTA COMPLETA DE INICIATIVAS (PLANILHA) --- */
@@ -1439,7 +1439,7 @@ function r5(){
  <div class="card g">
    <div class="tbl-bar">
      <div class="tbl-filters">
-       <input class="tbl-in" type="search" placeholder="Buscar por código, iniciativa ou unidade..." value="${esc(S.iniQ)}" oninput="S.iniQ=this.value;filtraListaIni()">
+       <input class="tbl-in" type="search" placeholder="Buscar por código, iniciativa ou responsável..." value="${esc(S.iniQ)}" oninput="S.iniQ=this.value;filtraListaIni()">
        <select class="tbl-sel" onchange="S.iniNat=this.value;filtraListaIni()">
          <option value="">Todas as naturezas</option>
          ${nats.map(n=>`<option value="${esc(n)}" ${S.iniNat===n?'selected':''}>${esc(n)}</option>`).join('')}
@@ -1458,7 +1458,7 @@ function r5(){
            <th>Código</th>
            <th>Iniciativa</th>
            <th>Natureza</th>
-           <th>Unidade responsável</th>
+           <th>Responsável</th>
            <th>Status</th>
          </tr>
        </thead>
